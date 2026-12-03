@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Tags in Scryfall — M0 spike",
+  "version": "0.0.1",
+  "description": "Throwaway M0 feasibility spike: fetch Tagger tags from a Scryfall card page.",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://scryfall.com/*",
+    "https://www.scryfall.com/*",
+    "https://tagger.scryfall.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scryfall.com/card/*",
+        "https://www.scryfall.com/card/*"
+      ],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "m0@tags-in-scryfall.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

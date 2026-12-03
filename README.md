@@ -1,0 +1,126 @@
+# Tags in Scryfall
+
+Browser extension that shows Scryfall Tagger tags on Scryfall card pages.
+
+Current state: **M6 release candidate**. The extension detects card pages,
+fetches direct + inherited tags through the Tagger-tab relay, caches them,
+renders the collapsible chip panel, exposes query/cache/debug settings, and has
+a verified Chrome/Edge build artifact.
+
+See [PLAN.md](PLAN.md) and [MILESTONES.md](MILESTONES.md) for the design and
+milestone checklists. The throwaway M0 transport spike lives in
+[`m0/`](m0/README.md). Store copy, screenshots, permissions, and privacy notes
+are in [`store/listing.md`](store/listing.md). Release verification and known
+limitations are in [`RELEASE.md`](RELEASE.md).
+
+## Requirements
+
+- Node.js 20+
+- npm
+
+## Install
+
+```sh
+npm install
+```
+
+## Build
+
+```sh
+npm run build
+```
+
+The build runs `tsc --noEmit` and then Vite/CRXJS, producing `dist/`.
+
+> **Load `dist/`, not the project root.**
+> The root `manifest.json` points at TypeScript source and at `icons/*`, which
+> only exist in the built extension. Loading the root produces errors such as
+> `Could not load icon 'icons/16.png'`.
+>
+> The placeholder icons are generated in `public/icons/` and copied to
+> `dist/icons/` by the build.
+
+## Release artifact
+
+The verified Chrome/Edge package is:
+
+```text
+release/tags-in-scryfall-0.1.0.zip
+```
+
+See `RELEASE.md` for the verification matrix, permission justifications, and
+known limitations.
+
+## Load in Chrome
+
+1. Open `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the **`dist`** folder.
+4. Open <https://scryfall.com/card/woe/1>.
+
+Expected:
+
+- A collapsed “Tagger tags” panel appears at the top of the printings column.
+- Expanding it shows four sections for `woe/1`:
+  - Art tags (13)
+  - Inherited Art tags (10)
+  - Function tags (5)
+  - Inherited Function tags (1)
+- Opening a section shows every tag as a checkbox chip; clicking a chip toggles
+  it.
+- Selecting chips enables **Copy** and **Search**. Copy yields space-separated
+  `art:` / `otag:` tokens; Search opens Scryfall search for those tokens.
+- Reloading restores the panel and direct Art/Function section state. Inherited
+  sections always start collapsed.
+- **Refresh** forces a new relay; cache hits avoid the relay. A failed refresh
+  falls back to cached data marked `(cached)`.
+- No panel appears on `/search`, `/sets`, or other non-card pages.
+
+## Options
+
+Open the extension’s **Options** page:
+
+- **Default query** — free text prefixed to every Copy/Search when enabled;
+  placeholder `f:commander id:naya`.
+- **Use default query** — enables the prefix.
+- **Clear tag cache** — removes cached responses; the next Refresh/load refetches.
+- **Debug logging** — verbose background logs.
+
+Changes are saved locally and apply to open card tabs immediately.
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Vite dev server (CRXJS) |
+| `npm run build` | Typecheck and build `dist/` |
+| `npm run test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
+
+## Layout
+
+```text
+manifest.json
+public/icons/         extension icons
+src/background/       relay, cache, message handling
+src/content/          content script, anchors, panel state, panel CSS
+src/options/          options page
+src/shared/           URL parsing, settings, query building, normalisation
+store/                listing copy, screenshots, privacy/permissions notes
+m0/                   throwaway M0 feasibility spike
+```
+
+## Notes
+
+- Tag fetches use an inactive Tagger tab and a same-origin GraphQL POST; the tab
+  is always closed.
+- Responses are cached for 24 hours in `chrome.storage.local`; stale cache is
+  served if the relay fails.
+- The content script mounts only on `/card/{set}/{number}`, removes the panel on
+  non-card routes, and guards against stale async responses.
+- Tagger URLs come from the existing toolbox link when it matches the current
+  set/number; otherwise the URL is constructed.
+- The tags panel is inserted as the first child of `.prints`, which keeps
+  Scryfall’s flex layout intact.
+- Panel and direct Art/Function open state persist in `ui:v1`; inherited sections
+  never persist. Checked chips reset on navigation.

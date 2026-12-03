@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Tags in Scryfall",
+  "version": "0.1.0",
+  "description": "Show Scryfall Tagger tags on Scryfall card pages.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://scryfall.com/*",
+    "https://www.scryfall.com/*",
+    "https://tagger.scryfall.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scryfall.com/card/*",
+        "https://www.scryfall.com/card/*"
+      ],
+      "js": ["src/content/index.ts"],
+      "css": ["src/content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": false
+  },
+  "action": {
+    "default_title": "Tags in Scryfall"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

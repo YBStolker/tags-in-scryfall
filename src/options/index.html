@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tags in Scryfall — Options</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 1.25rem;
+        background: #19181f;
+        color: #ece9f1;
+      }
+      main {
+        display: grid;
+        gap: 1rem;
+        max-width: 32rem;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+      h2 {
+        margin: 0 0 0.5rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #b8b3c7;
+      }
+      p {
+        margin: 0.3rem 0;
+        color: #c8c3d2;
+        font-size: 0.85rem;
+      }
+      label {
+        display: block;
+        margin: 0.45rem 0;
+        font-size: 0.85rem;
+      }
+      label.check {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      input[type="text"] {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0.25rem;
+        padding: 0.45rem 0.55rem;
+        border: 1px solid #4a4756;
+        border-radius: 3px;
+        background: #24232c;
+        color: inherit;
+        font: inherit;
+      }
+      section {
+        padding-top: 0.75rem;
+        border-top: 1px solid #35323f;
+      }
+      button {
+        padding: 0.35rem 0.75rem;
+        border: 1px solid rgba(228, 199, 106, 0.5);
+        border-radius: 3px;
+        background: rgba(228, 199, 106, 0.12);
+        color: inherit;
+        font: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: rgba(228, 199, 106, 0.22);
+      }
+      code {
+        color: #e4c76a;
+      }
+      #status {
+        min-height: 1.2em;
+        color: #8fd18a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tags in Scryfall</h1>
+
+      <section>
+        <h2>Query</h2>
+        <label>
+          Default query
+          <input
+            id="default-query"
+            type="text"
+            placeholder="f:commander id:naya"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <label class="check">
+          <input id="use-default-query" type="checkbox" />
+          Use default query
+        </label>
+        <p>
+          When enabled, this text is prefixed to every <strong>Copy</strong> and
+          <strong>Search</strong> action.
+        </p>
+      </section>
+
+      <section>
+        <h2>Cache</h2>
+        <p id="cache-status">Checking cache…</p>
+        <button id="clear-cache" type="button">Clear tag cache</button>
+      </section>
+
+      <section>
+        <h2>Development</h2>
+        <label class="check">
+          <input id="debug" type="checkbox" />
+          Debug logging
+        </label>
+      </section>
+
+      <p id="status" role="status"></p>
+      <p>Tag data comes from Scryfall Tagger. No accounts or analytics.</p>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

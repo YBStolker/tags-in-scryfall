@@ -1,0 +1,139 @@
+{
+  "data": {
+    "card": {
+      "name": "Fixture Card",
+      "taggings": [
+        {
+          "weight": "MEDIAN",
+          "annotation": "a rose",
+          "tag": {
+            "id": "art-rose",
+            "name": "rose",
+            "slug": "rose",
+            "namespace": "artwork",
+            "type": "ILLUSTRATION_TAG",
+            "description": null,
+            "ancestorTags": [
+              {
+                "id": "art-flower",
+                "name": "flower",
+                "slug": "flower",
+                "namespace": "artwork",
+                "type": "ILLUSTRATION_TAG",
+                "description": null
+              },
+              {
+                "id": "art-plant",
+                "name": "plant",
+                "slug": "plant",
+                "namespace": "artwork",
+                "type": "ILLUSTRATION_TAG",
+                "description": null
+              }
+            ]
+          }
+        },
+        {
+          "weight": "STRONG",
+          "annotation": null,
+          "tag": {
+            "id": "art-flower",
+            "name": "flower",
+            "slug": "flower",
+            "namespace": "artwork",
+            "type": "ILLUSTRATION_TAG",
+            "description": null,
+            "ancestorTags": [
+              {
+                "id": "art-plant",
+                "name": "plant",
+                "slug": "plant",
+                "namespace": "artwork",
+                "type": "ILLUSTRATION_TAG",
+                "description": null
+              }
+            ]
+          }
+        },
+        {
+          "weight": "WEAK",
+          "annotation": null,
+          "tag": {
+            "id": "art-antler",
+            "name": "antler",
+            "slug": "antler",
+            "namespace": "artwork",
+            "type": "ILLUSTRATION_TAG",
+            "description": null,
+            "ancestorTags": []
+          }
+        },
+        {
+          "weight": "VERY_STRONG",
+          "annotation": null,
+          "tag": {
+            "id": "fn-synergy-aura",
+            "name": "synergy-aura",
+            "slug": "synergy-aura",
+            "namespace": "card",
+            "type": "ORACLE_CARD_TAG",
+            "description": null,
+            "ancestorTags": [
+              {
+                "id": "fn-aura",
+                "name": "aura",
+                "slug": "aura",
+                "namespace": "card",
+                "type": "ORACLE_CARD_TAG",
+                "description": null
+              }
+            ]
+          }
+        },
+        {
+          "weight": "MEDIAN",
+          "annotation": null,
+          "tag": {
+            "id": "fn-evasion",
+            "name": "evasion",
+            "slug": "evasion",
+            "namespace": "card",
+            "type": "ORACLE_CARD_TAG",
+            "description": null,
+            "ancestorTags": []
+          }
+        },
+        {
+          "weight": "MEDIAN",
+          "annotation": null,
+          "tag": {
+            "id": "fn-gives-flying",
+            "name": "gives flying",
+            "slug": "gives-flying",
+            "namespace": "card",
+            "type": "ORACLE_CARD_TAG",
+            "description": null,
+            "ancestorTags": [
+              {
+                "id": "fn-gives-evasion",
+                "name": "gives evasion",
+                "slug": "gives-evasion",
+                "namespace": "card",
+                "type": "ORACLE_CARD_TAG",
+                "description": null
+              },
+              {
+                "id": "fn-evasion",
+                "name": "evasion",
+                "slug": "evasion",
+                "namespace": "card",
+                "type": "ORACLE_CARD_TAG",
+                "description": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
