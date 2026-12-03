@@ -63,13 +63,14 @@ Expected:
 - A collapsed “Tagger tags” panel appears at the top of the printings column.
 - Expanding it shows four sections for `woe/1`:
   - Art tags (13)
-  - Inherited Art tags (10)
+  - Inherited art tags (10)
   - Function tags (5)
-  - Inherited Function tags (1)
+  - Inherited function tags (1)
 - Opening a section shows every tag as a checkbox chip; clicking a chip toggles
   it.
-- Selecting chips enables **Copy** and **Search**. Copy yields space-separated
-  `art:` / `otag:` tokens; Search opens Scryfall search for those tokens.
+- Chips show tag slugs. Selecting chips enables **Copy** and **Search**; Copy
+  yields space-separated `art:` / `otag:` tokens and Search opens Scryfall
+  search for them.
 - Reloading restores the panel and direct Art/Function section state. Inherited
   sections always start collapsed.
 - **Refresh** forces a new relay; cache hits avoid the relay. A failed refresh
@@ -78,7 +79,8 @@ Expected:
 
 ## Options
 
-Open the extension’s **Options** page:
+Click the extension icon in the browser toolbar to open the options window, or
+open the extension’s **Options** page from `chrome://extensions`.
 
 - **Default query** — free text prefixed to every Copy/Search when enabled;
   placeholder `f:commander id:naya`.

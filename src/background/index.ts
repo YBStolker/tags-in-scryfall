@@ -89,6 +89,37 @@ async function getCardTags(
   return promise;
 }
 
+let optionsWindowId: number | null = null;
+
+async function openOptionsWindow(): Promise<void> {
+  if (optionsWindowId !== null) {
+    try {
+      await chrome.windows.update(optionsWindowId, { focused: true });
+      return;
+    } catch {
+      optionsWindowId = null;
+    }
+  }
+
+  const created = await chrome.windows.create({
+    url: chrome.runtime.getURL("src/options/index.html"),
+    type: "popup",
+    width: 560,
+    height: 720,
+  });
+  optionsWindowId = created?.id ?? null;
+}
+
+chrome.windows.onRemoved.addListener((windowId) => {
+  if (windowId === optionsWindowId) optionsWindowId = null;
+});
+
+chrome.action.onClicked.addListener(() => {
+  void openOptionsWindow().catch((error) => {
+    console.error("[tags-in-scryfall] could not open options", error);
+  });
+});
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (isM1Ping(message)) {
     const manifest = chrome.runtime.getManifest();

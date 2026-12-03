@@ -14,6 +14,7 @@ import {
   createPanelStateStore,
   type PanelUiState,
 } from "./panel-state";
+import { syncInheritedVisibility } from "./sections";
 
 const PANEL_ID = "tis-panel";
 const stateStore = createPanelStateStore();
@@ -104,10 +105,6 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   body.className = "tis-body";
   body.hidden = !uiState.panelOpen;
 
-  const meta = document.createElement("p");
-  meta.className = "tis-meta";
-  meta.textContent = `Tagger: ${taggerUrl}`;
-
   const notice = document.createElement("p");
   notice.className = "tis-notice";
   notice.hidden = true;
@@ -142,7 +139,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   refresh.textContent = "Refresh";
 
   actions.append(copy, search, selected, refresh);
-  body.append(meta, notice, sections, actions);
+  body.append(notice, sections, actions);
   panel.append(header, body);
 
   const prints = findPrints();
@@ -158,6 +155,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
       ".tis-chip input:checked",
     );
     const count = checked.length;
+
     copy.disabled = count === 0;
     search.disabled = count === 0;
     selected.textContent = `${count} selected`;
@@ -179,9 +177,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   function setLoading(): void {
     panel.dataset.tisState = "loading";
     sections.replaceChildren();
-    copy.disabled = true;
-    search.disabled = true;
-    selected.textContent = "0 selected";
+    updateActions();
     refresh.disabled = true;
     refresh.textContent = "Refresh";
     notice.hidden = false;
@@ -191,9 +187,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   function setError(message: string): void {
     panel.dataset.tisState = "error";
     sections.replaceChildren();
-    copy.disabled = true;
-    search.disabled = true;
-    selected.textContent = "0 selected";
+    updateActions();
     refresh.disabled = false;
     refresh.textContent = "Retry";
     notice.hidden = false;
@@ -231,31 +225,62 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
       notice.textContent = "";
     }
 
+    const artSection = createSection(
+      "Art tags",
+      result.artTags,
+      "art",
+      uiState.artOpen,
+      (open) => {
+        persistState({ artOpen: open });
+        syncInheritedVisibility(
+          artSection,
+          inheritedArtSection,
+          functionSection,
+          inheritedFunctionSection,
+        );
+      },
+    );
+    const inheritedArtSection = createSection(
+      "Inherited art tags",
+      result.inheritedArtTags,
+      "inherited-art",
+      false,
+      null,
+    );
+    const functionSection = createSection(
+      "Function tags",
+      result.functionTags,
+      "function",
+      uiState.functionOpen,
+      (open) => {
+        persistState({ functionOpen: open });
+        syncInheritedVisibility(
+          artSection,
+          inheritedArtSection,
+          functionSection,
+          inheritedFunctionSection,
+        );
+      },
+    );
+    const inheritedFunctionSection = createSection(
+      "Inherited function tags",
+      result.inheritedFunctionTags,
+      "inherited-function",
+      false,
+      null,
+    );
+
     sections.append(
-      createSection("Art tags", result.artTags, "art", uiState.artOpen, (open) =>
-        persistState({ artOpen: open }),
-      ),
-      createSection(
-        "Inherited Art tags",
-        result.inheritedArtTags,
-        "inherited-art",
-        false,
-        null,
-      ),
-      createSection(
-        "Function tags",
-        result.functionTags,
-        "function",
-        uiState.functionOpen,
-        (open) => persistState({ functionOpen: open }),
-      ),
-      createSection(
-        "Inherited Function tags",
-        result.inheritedFunctionTags,
-        "inherited-function",
-        false,
-        null,
-      ),
+      artSection,
+      inheritedArtSection,
+      functionSection,
+      inheritedFunctionSection,
+    );
+    syncInheritedVisibility(
+      artSection,
+      inheritedArtSection,
+      functionSection,
+      inheritedFunctionSection,
     );
 
     updateActions();
@@ -303,10 +328,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
       for (const tag of tags) {
         const chip = document.createElement("label");
         chip.className = "tis-chip";
-        chip.title =
-          tag.weight === null
-            ? "Inherited tag"
-            : weightLabel(tag.weight);
+        chip.title = tag.description?.trim() || "<no description>";
 
         const input = document.createElement("input");
         input.type = "checkbox";
@@ -320,7 +342,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
 
         const text = document.createElement("span");
         text.className = "tis-chip-label";
-        text.textContent = tag.name;
+        text.textContent = tag.slug;
 
         chip.append(input, check, text);
         list.append(chip);
@@ -398,19 +420,6 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   refresh.addEventListener("click", () => requestTags(true));
 
   requestTags(false);
-}
-
-function weightLabel(weight: string): string {
-  switch (weight) {
-    case "VERY_STRONG":
-      return "Very strong · exemplary";
-    case "STRONG":
-      return "Strong · primary focus";
-    case "WEAK":
-      return "Weak · minor detail";
-    default:
-      return "Normal";
-  }
 }
 
 async function copyText(text: string): Promise<void> {

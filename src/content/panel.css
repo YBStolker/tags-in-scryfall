@@ -1,10 +1,13 @@
 .tis-panel {
   margin: 0 0 1rem;
-  border: 1px solid rgba(228, 199, 106, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-top: 3px solid #000;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
-  font: inherit;
+  background: #fff;
+  color: #16161d;
+  font-family:
+    Lato, "Helvetica Neue", Arial, Helvetica, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 .tis-panel--floating {
@@ -13,8 +16,8 @@
   right: 1rem;
   z-index: 2147483647;
   width: min(24rem, calc(100vw - 2rem));
-  background: #1e1d24;
-  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
+  background: #fff;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.25);
 }
 
 .tis-header {
@@ -28,13 +31,13 @@
   border-radius: 4px;
   background: transparent;
   color: inherit;
-  font: inherit;
+  font-family: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .tis-header:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .tis-header-text {
@@ -45,19 +48,28 @@
 }
 
 .tis-title {
-  font-size: 0.95rem;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 20px;
 }
 
 .tis-card {
-  color: #b8b3c7;
-  font-size: 0.72rem;
+  color: #6b6678;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.tis-chevron {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1;
 }
 
 .tis-chevron::before {
   content: "▸";
   display: inline-block;
-  color: #b8b3c7;
+  color: #6b6678;
   transition: transform 120ms ease;
 }
 
@@ -66,40 +78,43 @@
 }
 
 .tis-body {
-  padding: 0 0.9rem 0.8rem;
-}
-
-.tis-meta {
-  margin: 0 0 0.55rem;
-  color: #8f8a9e;
-  font-size: 0.7rem;
-  overflow-wrap: anywhere;
+  padding: 0 0.9rem 0.6rem;
 }
 
 .tis-notice {
-  margin: 0 0 0.6rem;
-  padding: 0.4rem 0.55rem;
+  margin: 0 0 0.5rem;
+  padding: 0.35rem 0.55rem;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #c8c3d2;
-  font-size: 0.76rem;
+  background: rgba(0, 0, 0, 0.04);
+  color: #4a4655;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
 }
 
 .tis-panel[data-tis-state="stale"] .tis-notice {
-  color: #e4c76a;
+  color: #551a8b;
 }
 
 .tis-panel[data-tis-state="error"] .tis-notice {
-  color: #ff8a8a;
+  color: #a11212;
 }
 
 .tis-sections {
   display: grid;
-  gap: 0.3rem;
+  gap: 0;
 }
 
 .tis-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-left: -0.9rem;
+  margin-right: -0.9rem;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tis-section[hidden] {
+  display: none;
 }
 
 .tis-section-toggle {
@@ -108,23 +123,24 @@
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.45rem 0;
+  padding: 0.2rem 0;
   border: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
   text-align: left;
   cursor: pointer;
 }
 
 .tis-section-toggle:hover {
-  color: #e4c76a;
+  color: #551a8b;
 }
 
 .tis-section-body {
-  padding: 0 0 0.5rem;
+  padding: 0 0 0.2rem;
 }
 
 .tis-tags {
@@ -133,34 +149,36 @@
   gap: 0.28rem;
   max-height: 13rem;
   overflow-y: auto;
-  padding: 0.1rem 0;
+  margin: -0.25rem;
+  padding: 0.25rem;
 }
 
 .tis-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.18rem 0.5rem 0.18rem 0.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.12rem 0.45rem 0.12rem 0.32rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.75rem;
-  line-height: 1.3;
+  background: rgba(0, 0, 0, 0.02);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
   cursor: pointer;
   user-select: none;
 }
 
 .tis-chip:hover {
-  border-color: rgba(228, 199, 106, 0.5);
+  border-color: rgba(85, 26, 139, 0.55);
 }
 
 .tis-chip:has(input:checked) {
-  border-color: #e4c76a;
-  background: rgba(228, 199, 106, 0.12);
+  border-color: #551a8b;
+  background: rgba(85, 26, 139, 0.12);
 }
 
 .tis-chip:focus-within {
-  outline: 2px solid #e4c76a;
+  outline: 2px solid #551a8b;
   outline-offset: 1px;
 }
 
@@ -175,16 +193,16 @@
   place-items: center;
   width: 0.9rem;
   height: 0.9rem;
-  border: 1px solid #8f8a9e;
+  border: 1px solid #6b6678;
   border-radius: 3px;
   font-size: 0.65rem;
   line-height: 1;
 }
 
 .tis-chip input:checked + .tis-chip-check {
-  border-color: #e4c76a;
-  background: #e4c76a;
-  color: #19181f;
+  border-color: #551a8b;
+  background: #551a8b;
+  color: #fff;
 }
 
 .tis-chip input:checked + .tis-chip-check::after {
@@ -196,24 +214,26 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.55rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0.35rem -0.9rem 0;
+  padding: 0.35rem 0.9rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .tis-action {
   padding: 0.25rem 0.6rem;
-  border: 1px solid rgba(228, 199, 106, 0.5);
+  border: 1px solid rgba(85, 26, 139, 0.45);
   border-radius: 3px;
-  background: rgba(228, 199, 106, 0.1);
-  color: inherit;
-  font: inherit;
-  font-size: 0.73rem;
+  background: rgba(85, 26, 139, 0.1);
+  color: #3b1260;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
   cursor: pointer;
 }
 
 .tis-action:hover:not(:disabled) {
-  background: rgba(228, 199, 106, 0.2);
+  background: rgba(85, 26, 139, 0.2);
 }
 
 .tis-action:disabled {
@@ -223,14 +243,18 @@
 
 .tis-selected {
   margin-left: auto;
-  color: #8f8a9e;
-  font-size: 0.7rem;
+  color: #6b6678;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
 }
 
 .tis-empty {
-  margin: 0.2rem 0;
-  color: #8f8a9e;
-  font-size: 0.74rem;
+  margin: 0.15rem 0;
+  color: #6b6678;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
   font-style: italic;
 }
 
