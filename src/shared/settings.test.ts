@@ -32,13 +32,37 @@ describe("normalizeSettings", () => {
     expect(
       normalizeSettings({
         defaultQuery: "f:commander",
-        useDefaultQuery: true,
+        useDefaultQueryForCopy: true,
+        useDefaultQueryForSearch: false,
         debug: true,
       }),
     ).toEqual({
       defaultQuery: "f:commander",
-      useDefaultQuery: true,
+      useDefaultQueryForCopy: true,
+      useDefaultQueryForSearch: false,
       debug: true,
+    });
+  });
+
+  it("migrates the old shared toggle to both actions", () => {
+    expect(normalizeSettings({ useDefaultQuery: true })).toEqual({
+      ...DEFAULT_SETTINGS,
+      useDefaultQueryForCopy: true,
+      useDefaultQueryForSearch: true,
+    });
+  });
+
+  it("lets explicit new toggles override the legacy value", () => {
+    expect(
+      normalizeSettings({
+        useDefaultQuery: true,
+        useDefaultQueryForCopy: false,
+        useDefaultQueryForSearch: true,
+      }),
+    ).toEqual({
+      ...DEFAULT_SETTINGS,
+      useDefaultQueryForCopy: false,
+      useDefaultQueryForSearch: true,
     });
   });
 });
@@ -51,12 +75,14 @@ describe("settings store", () => {
     expect(await store.load()).toEqual(DEFAULT_SETTINGS);
     await store.save({
       defaultQuery: "f:commander id:naya",
-      useDefaultQuery: true,
+      useDefaultQueryForCopy: true,
+      useDefaultQueryForSearch: false,
       debug: false,
     });
     expect(await store.load()).toEqual({
       defaultQuery: "f:commander id:naya",
-      useDefaultQuery: true,
+      useDefaultQueryForCopy: true,
+      useDefaultQueryForSearch: false,
       debug: false,
     });
     expect(storage.data.has(SETTINGS_KEY)).toBe(true);

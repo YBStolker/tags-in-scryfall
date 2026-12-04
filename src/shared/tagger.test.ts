@@ -10,9 +10,8 @@ const payload = fixture as unknown as GraphQLPayload;
 
 describe("normalizeCardTags", () => {
   it("groups direct tags and sorts by weight then name", () => {
-    const result = normalizeCardTags(payload, "tst", "1", 123);
+    const result = normalizeCardTags(payload);
 
-    expect(result.cardName).toBe("Fixture Card");
     expect(result.artTags.map((tag) => tag.name)).toEqual([
       "flower",
       "rose",
@@ -23,19 +22,17 @@ describe("normalizeCardTags", () => {
       "evasion",
       "gives flying",
     ]);
-    expect(result.fetchedAt).toBe(123);
   });
 
-  it("keeps direct annotations and weight", () => {
-    const result = normalizeCardTags(payload, "tst", "1");
+  it("keeps direct tag weight", () => {
+    const result = normalizeCardTags(payload);
     const rose = result.artTags.find((tag) => tag.slug === "rose");
 
-    expect(rose?.annotation).toBe("a rose");
     expect(rose?.weight).toBe("MEDIAN");
   });
 
   it("derives inherited tags, excluding direct tags and duplicates", () => {
-    const result = normalizeCardTags(payload, "tst", "1");
+    const result = normalizeCardTags(payload);
 
     expect(result.inheritedArtTags.map((tag) => tag.name)).toEqual(["plant"]);
     expect(result.inheritedFunctionTags.map((tag) => tag.name)).toEqual([
@@ -48,9 +45,8 @@ describe("normalizeCardTags", () => {
   });
 
   it("returns an empty result when the card is not in Tagger", () => {
-    const result = normalizeCardTags({ data: { card: null } }, "tst", "2");
+    const result = normalizeCardTags({ data: { card: null } });
 
-    expect(result.cardName).toBeNull();
     expect(result.artTags).toEqual([]);
     expect(result.functionTags).toEqual([]);
     expect(result.inheritedArtTags).toEqual([]);
@@ -58,32 +54,25 @@ describe("normalizeCardTags", () => {
   });
 
   it("falls back to MEDIAN for an unknown weight", () => {
-    const result = normalizeCardTags(
-      {
-        data: {
-          card: {
-            name: "Odd",
-            taggings: [
-              {
-                weight: "???",
-                annotation: null,
-                tag: {
-                  id: "x",
-                  name: "odd",
-                  slug: "odd",
-                  namespace: "card",
-                  type: "ORACLE_CARD_TAG",
-                  description: null,
-                  ancestorTags: [],
-                },
+    const result = normalizeCardTags({
+      data: {
+        card: {
+          taggings: [
+            {
+              weight: "???",
+              tag: {
+                id: "x",
+                name: "odd",
+                slug: "odd",
+                namespace: "card",
+                description: null,
+                ancestorTags: [],
               },
-            ],
-          },
+            },
+          ],
         },
       },
-      "tst",
-      "3",
-    );
+    });
 
     expect(result.functionTags[0]?.weight).toBe("MEDIAN");
   });

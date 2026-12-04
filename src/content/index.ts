@@ -9,7 +9,7 @@ import {
 } from "../shared/settings";
 import type { CardTagsResult, TaggerTag } from "../shared/types";
 import { parseScryfallCardPath, type ScryfallCardPath } from "../shared/url";
-import { findPrints, resolveTaggerCardUrl } from "./anchors";
+import { findPrints } from "./anchors";
 import {
   createPanelStateStore,
   type PanelUiState,
@@ -71,9 +71,6 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   panel.dataset.tisNumber = card.number;
   panel.dataset.tisGeneration = String(currentGeneration);
   panel.setAttribute("aria-labelledby", "tis-title");
-
-  const taggerUrl = resolveTaggerCardUrl(card.set, card.number);
-  panel.dataset.tisTaggerUrl = taggerUrl;
 
   const header = document.createElement("button");
   header.type = "button";
@@ -161,21 +158,29 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
     selected.textContent = `${count} selected`;
   }
 
-  function currentQuery(): string {
+  function currentQuery(action: "copy" | "search"): string {
     const tags = [
       ...panel.querySelectorAll<HTMLInputElement>(".tis-chip input:checked"),
     ].map((input) => ({
       slug: input.dataset.slug ?? "",
       namespace: input.dataset.namespace ?? "",
     }));
-    return buildSearchQuery(
-      tags,
-      settings.useDefaultQuery ? settings.defaultQuery : "",
-    );
+    const useDefault =
+      action === "copy"
+        ? settings.useDefaultQueryForCopy
+        : settings.useDefaultQueryForSearch;
+    return buildSearchQuery(tags, useDefault ? settings.defaultQuery : "");
+  }
+
+  function clearResultAttributes(): void {
+    delete panel.dataset.tisSource;
+    delete panel.dataset.tisDirect;
+    delete panel.dataset.tisInherited;
   }
 
   function setLoading(): void {
     panel.dataset.tisState = "loading";
+    clearResultAttributes();
     sections.replaceChildren();
     updateActions();
     refresh.disabled = true;
@@ -186,6 +191,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
 
   function setError(message: string): void {
     panel.dataset.tisState = "error";
+    clearResultAttributes();
     sections.replaceChildren();
     updateActions();
     refresh.disabled = false;
@@ -196,7 +202,6 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
 
   function setResult(result: CardTagsResult): void {
     panel.dataset.tisState = result.stale ? "stale" : "ready";
-    panel.dataset.tisSource = result.dataSource;
     panel.dataset.tisDirect = String(
       result.artTags.length + result.functionTags.length,
     );
@@ -393,7 +398,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   });
 
   copy.addEventListener("click", () => {
-    const query = currentQuery();
+    const query = currentQuery("copy");
     if (!query) return;
 
     void copyText(query)
@@ -410,7 +415,7 @@ function mountPanel(card: ScryfallCardPath, currentGeneration: number): void {
   });
 
   search.addEventListener("click", () => {
-    const query = currentQuery();
+    const query = currentQuery("search");
     if (!query) return;
     location.assign(
       `https://scryfall.com/search?q=${encodeURIComponent(query)}`,

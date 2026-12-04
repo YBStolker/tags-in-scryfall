@@ -7,10 +7,9 @@ fetches direct + inherited tags through the Tagger-tab relay, caches them,
 renders the collapsible chip panel, exposes query/cache/debug settings, and has
 a verified Chrome/Edge build artifact.
 
-See [PLAN.md](PLAN.md) and [MILESTONES.md](MILESTONES.md) for the design and
-milestone checklists. The throwaway M0 transport spike lives in
-[`m0/`](m0/README.md). Store copy, screenshots, permissions, and privacy notes
-are in [`store/listing.md`](store/listing.md). Release verification and known
+See [SPECS.md](SPECS.md) for the decision record and [TODO.md](TODO.md) for
+remaining work. Store copy, screenshots, permissions, and privacy notes are in
+[`store/listing.md`](store/listing.md). Release verification and known
 limitations are in [`RELEASE.md`](RELEASE.md).
 
 ## Requirements
@@ -82,9 +81,10 @@ Expected:
 Click the extension icon in the browser toolbar to open the options window, or
 open the extension’s **Options** page from `chrome://extensions`.
 
-- **Default query** — free text prefixed to every Copy/Search when enabled;
+- **Default query** - free text prefixed to Copy and/or Search when enabled;
   placeholder `f:commander id:naya`.
-- **Use default query** — enables the prefix.
+- **Use default query for Copy** - prefixes Copy only.
+- **Use default query for Search** - prefixes Search only.
 - **Clear tag cache** — removes cached responses; the next Refresh/load refetches.
 - **Debug logging** — verbose background logs.
 
@@ -109,7 +109,6 @@ src/content/          content script, anchors, panel state, panel CSS
 src/options/          options page
 src/shared/           URL parsing, settings, query building, normalisation
 store/                listing copy, screenshots, privacy/permissions notes
-m0/                   throwaway M0 feasibility spike
 ```
 
 ## Notes
@@ -120,8 +119,8 @@ m0/                   throwaway M0 feasibility spike
   served if the relay fails.
 - The content script mounts only on `/card/{set}/{number}`, removes the panel on
   non-card routes, and guards against stale async responses.
-- Tagger URLs come from the existing toolbox link when it matches the current
-  set/number; otherwise the URL is constructed.
+- Tagger relay URLs are constructed from the card's set/number; Scryfall's
+  existing “Open on Scryfall Tagger” link is left untouched.
 - The tags panel is inserted as the first child of `.prints`, which keeps
   Scryfall’s flex layout intact.
 - Panel and direct Art/Function open state persist in `ui:v1`; inherited sections

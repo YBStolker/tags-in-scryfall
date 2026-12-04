@@ -2,11 +2,9 @@ import {
   isClearTagCacheRequest,
   isGetCacheStatusRequest,
   isGetCardTagsRequest,
-  isM1Ping,
   type CacheStatusResponse,
   type ClearTagCacheResponse,
   type GetCardTagsResponse,
-  type M1Pong,
 } from "../shared/messages";
 import { normalizeSettings, SETTINGS_KEY } from "../shared/settings";
 import { normalizeCardTags } from "../shared/tagger";
@@ -69,7 +67,7 @@ async function getCardTags(
   const promise = (async () => {
     try {
       const payload = await relayCardTags(set, number);
-      const result = normalizeCardTags(payload, set, number);
+      const result = normalizeCardTags(payload);
       await cache.set(key, result);
       debug("relay loaded", key, result.artTags.length, result.functionTags.length);
       return result;
@@ -77,7 +75,7 @@ async function getCardTags(
       const stale = await cache.getStale(key);
       if (stale) {
         debug("relay failed; serving stale", key, error);
-        return { ...stale, stale: true, dataSource: "cache" as const };
+        return { ...stale, stale: true };
       }
       throw error;
     }
@@ -121,17 +119,6 @@ chrome.action.onClicked.addListener(() => {
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (isM1Ping(message)) {
-    const manifest = chrome.runtime.getManifest();
-    const response: M1Pong = {
-      ok: true,
-      name: manifest.name,
-      version: manifest.version,
-    };
-    sendResponse(response);
-    return false;
-  }
-
   if (isClearTagCacheRequest(message)) {
     cache
       .clear()

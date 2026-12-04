@@ -1,15 +1,5 @@
 import type { CardTagsResult, TagError } from "./types";
 
-export interface M1Ping {
-  type: "M1_PING";
-}
-
-export interface M1Pong {
-  ok: boolean;
-  name: string;
-  version: string;
-}
-
 export interface GetCardTagsRequest {
   type: "GET_CARD_TAGS";
   set: string;
@@ -41,15 +31,6 @@ export type CacheStatusResponse =
   | { ok: false; error: string };
 
 export type ClearTagCacheResponse = { ok: true } | { ok: false; error: string };
-
-export function isM1Ping(message: unknown): message is M1Ping {
-  return (
-    typeof message === "object" &&
-    message !== null &&
-    "type" in message &&
-    (message as { type?: unknown }).type === "M1_PING"
-  );
-}
 
 export function isClearTagCacheRequest(
   message: unknown,

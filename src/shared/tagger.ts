@@ -3,25 +3,19 @@ import type { CardTagsResult, TagWeight, TaggerTag } from "./types";
 export const CARD_TAGS_QUERY = `
   query CardTags($set: String!, $number: String!, $back: Boolean = false) {
     card: cardBySet(set: $set, number: $number, back: $back) {
-      name
-      set
-      collectorNumber
       taggings {
         weight
-        annotation
         tag {
           id
           name
           slug
           namespace
-          type
           description
           ancestorTags {
             id
             name
             slug
             namespace
-            type
             description
           }
         }
@@ -35,21 +29,18 @@ interface GraphQLTag {
   name: string;
   slug: string;
   namespace: string;
-  type: string;
   description: string | null;
   ancestorTags?: GraphQLTag[];
 }
 
 interface GraphQLTagging {
   weight: TagWeight | string;
-  annotation: string | null;
   tag: GraphQLTag;
 }
 
 export interface GraphQLPayload {
   data?: {
     card?: {
-      name: string;
       taggings?: GraphQLTagging[];
     } | null;
   };
@@ -73,9 +64,7 @@ function toTag(tag: GraphQLTag, weight: TagWeight | null): TaggerTag {
     name: tag.name,
     slug: tag.slug,
     namespace: tag.namespace,
-    type: tag.type,
     weight,
-    annotation: null,
     description: tag.description,
   };
 }
@@ -101,24 +90,14 @@ function splitByNamespace(tags: TaggerTag[]): {
   };
 }
 
-export function normalizeCardTags(
-  payload: GraphQLPayload,
-  set: string,
-  number: string,
-  fetchedAt = Date.now(),
-): CardTagsResult {
+export function normalizeCardTags(payload: GraphQLPayload): CardTagsResult {
   const card = payload.data?.card ?? null;
   if (!card) {
     return {
-      set,
-      number,
-      cardName: null,
       functionTags: [],
       artTags: [],
       inheritedFunctionTags: [],
       inheritedArtTags: [],
-      dataSource: "graphql",
-      fetchedAt,
     };
   }
 
@@ -127,9 +106,7 @@ export function normalizeCardTags(
     const tag = tagging.tag;
     if (!tag || directById.has(tag.id)) continue;
     const weight = isWeight(tagging.weight) ? tagging.weight : "MEDIAN";
-    const normalized = toTag(tag, weight);
-    normalized.annotation = tagging.annotation;
-    directById.set(tag.id, normalized);
+    directById.set(tag.id, toTag(tag, weight));
   }
 
   const directTags = [...directById.values()];
@@ -147,14 +124,9 @@ export function normalizeCardTags(
   const inherited = splitByNamespace([...inheritedById.values()]);
 
   return {
-    set,
-    number,
-    cardName: card.name,
     functionTags: direct.function.sort(byWeightThenName),
     artTags: direct.art.sort(byWeightThenName),
     inheritedFunctionTags: inherited.function,
     inheritedArtTags: inherited.art,
-    dataSource: "graphql",
-    fetchedAt,
   };
 }

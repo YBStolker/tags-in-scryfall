@@ -258,11 +258,6 @@
   font-style: italic;
 }
 
-.tis-panel[data-tis-state="loading"] .tis-section,
-.tis-panel[data-tis-state="error"] .tis-section {
-  display: none;
-}
-
 @media (max-width: 700px) {
   .tis-header-text {
     display: block;

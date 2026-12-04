@@ -16,6 +16,7 @@ const PREFIX = "v1:tags:";
 const TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 500;
 const MAX_BYTES = 5 * 1024 * 1024;
+const LAST_ACCESS_WRITE_INTERVAL_MS = 5 * 60 * 1000;
 
 export interface CacheStats {
   entries: number;
@@ -39,16 +40,18 @@ export class TagCache {
     const entry = data[key] as CacheEntry | undefined;
     if (!entry) return null;
 
-    const age = this.now() - entry.fetchedAt;
+    const now = this.now();
+    const age = now - entry.fetchedAt;
     const fresh = age < TTL_MS;
     if (!fresh && !allowStale) return null;
 
-    entry.lastAccess = this.now();
-    void this.storage.set({ [key]: entry });
+    if (now - entry.lastAccess >= LAST_ACCESS_WRITE_INTERVAL_MS) {
+      entry.lastAccess = now;
+      void this.storage.set({ [key]: entry });
+    }
 
     return {
       ...entry.result,
-      dataSource: "cache",
       stale: !fresh,
     };
   }
@@ -58,10 +61,11 @@ export class TagCache {
   }
 
   async set(key: string, result: CardTagsResult): Promise<void> {
+    const now = this.now();
     const entry: CacheEntry = {
-      result: { ...result, dataSource: "graphql", stale: false },
-      fetchedAt: this.now(),
-      lastAccess: this.now(),
+      result,
+      fetchedAt: now,
+      lastAccess: now,
     };
     await this.storage.set({ [key]: entry });
     await this.evict(key);

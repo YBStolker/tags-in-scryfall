@@ -1,6 +1,7 @@
 export interface Settings {
   defaultQuery: string;
-  useDefaultQuery: boolean;
+  useDefaultQueryForCopy: boolean;
+  useDefaultQueryForSearch: boolean;
   debug: boolean;
 }
 
@@ -13,16 +14,28 @@ export const SETTINGS_KEY = "settings:v1";
 
 export const DEFAULT_SETTINGS: Settings = {
   defaultQuery: "",
-  useDefaultQuery: false,
+  useDefaultQueryForCopy: false,
+  useDefaultQueryForSearch: false,
   debug: false,
 };
 
 export function normalizeSettings(value: unknown): Settings {
-  const candidate = (value ?? {}) as Partial<Settings>;
+  const candidate = (value ?? {}) as Partial<Settings> & {
+    useDefaultQuery?: unknown;
+  };
+  const legacyUseDefault = candidate.useDefaultQuery === true;
+
   return {
     defaultQuery:
       typeof candidate.defaultQuery === "string" ? candidate.defaultQuery : "",
-    useDefaultQuery: candidate.useDefaultQuery === true,
+    useDefaultQueryForCopy:
+      typeof candidate.useDefaultQueryForCopy === "boolean"
+        ? candidate.useDefaultQueryForCopy
+        : legacyUseDefault,
+    useDefaultQueryForSearch:
+      typeof candidate.useDefaultQueryForSearch === "boolean"
+        ? candidate.useDefaultQueryForSearch
+        : legacyUseDefault,
     debug: candidate.debug === true,
   };
 }

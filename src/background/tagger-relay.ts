@@ -22,7 +22,6 @@ export class RelayError extends Error {
       | "csrf"
       | "graphql"
       | "parse"
-      | "network"
       | "unknown",
     message: string,
     readonly status?: number,

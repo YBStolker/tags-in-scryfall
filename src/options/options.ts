@@ -14,8 +14,11 @@ const settingsStore = createSettingsStore();
 const defaultQuery = document.getElementById(
   "default-query",
 ) as HTMLInputElement | null;
-const useDefaultQuery = document.getElementById(
-  "use-default-query",
+const useDefaultQueryForCopy = document.getElementById(
+  "use-default-query-copy",
+) as HTMLInputElement | null;
+const useDefaultQueryForSearch = document.getElementById(
+  "use-default-query-search",
 ) as HTMLInputElement | null;
 const debug = document.getElementById("debug") as HTMLInputElement | null;
 const clearCache = document.getElementById(
@@ -31,19 +34,41 @@ function setStatus(message: string): void {
   if (status) status.textContent = message;
 }
 
+function persistSettings(): void {
+  void settingsStore
+    .save(settings)
+    .then(() => setStatus("Saved."))
+    .catch((error) => setStatus(`Could not save: ${String(error)}`));
+}
+
 function scheduleSave(): void {
   if (saveTimer !== undefined) window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => {
-    void settingsStore
-      .save(settings)
-      .then(() => setStatus("Saved."))
-      .catch((error) => setStatus(`Could not save: ${String(error)}`));
+    saveTimer = undefined;
+    persistSettings();
   }, 150);
 }
 
+// Closing the popup within the debounce window would otherwise drop the last
+// edit, so flush any pending save when focus or the page goes away.
+function flushSave(): void {
+  if (saveTimer === undefined) return;
+  window.clearTimeout(saveTimer);
+  saveTimer = undefined;
+  persistSettings();
+}
+
+window.addEventListener("pagehide", flushSave);
+window.addEventListener("blur", flushSave, true);
+
 function renderSettings(): void {
   if (defaultQuery) defaultQuery.value = settings.defaultQuery;
-  if (useDefaultQuery) useDefaultQuery.checked = settings.useDefaultQuery;
+  if (useDefaultQueryForCopy) {
+    useDefaultQueryForCopy.checked = settings.useDefaultQueryForCopy;
+  }
+  if (useDefaultQueryForSearch) {
+    useDefaultQueryForSearch.checked = settings.useDefaultQueryForSearch;
+  }
   if (debug) debug.checked = settings.debug;
 }
 
@@ -92,8 +117,19 @@ defaultQuery?.addEventListener("input", () => {
   scheduleSave();
 });
 
-useDefaultQuery?.addEventListener("change", () => {
-  settings = { ...settings, useDefaultQuery: useDefaultQuery.checked };
+useDefaultQueryForCopy?.addEventListener("change", () => {
+  settings = {
+    ...settings,
+    useDefaultQueryForCopy: useDefaultQueryForCopy.checked,
+  };
+  scheduleSave();
+});
+
+useDefaultQueryForSearch?.addEventListener("change", () => {
+  settings = {
+    ...settings,
+    useDefaultQueryForSearch: useDefaultQueryForSearch.checked,
+  };
   scheduleSave();
 });
 
