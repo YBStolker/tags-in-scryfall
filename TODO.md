@@ -12,11 +12,11 @@ These are the remaining project tasks.
       `PLAN.md` have been removed.
 - [ ] Decide the next version (for example `0.1.1`) because `main` now contains
       UI changes after the `v0.1.0` tag.
-- [ ] Rebuild `release/tags-in-scryfall-<version>.zip` from current `main` and
-      verify it in a clean Chrome profile.
+- [ ] Run `npm run release:zip` from current `main` and verify the output in a
+      clean Chrome profile.
 - [ ] Tag and push the new release, and attach the rebuilt zip to a GitHub
       release.
-- [ ] Regenerate `store/screenshots/` after the latest UI changes.
+- [x] Regenerate `store/screenshots/` after the latest UI changes.
 - [ ] Submit the Chrome Web Store listing (copy, screenshots, permissions,
       privacy).
 - [ ] Add a GitHub Actions workflow for typecheck, tests, and build.

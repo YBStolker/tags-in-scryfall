@@ -8,9 +8,10 @@ renders the collapsible chip panel, exposes query/cache/debug settings, and has
 a verified Chrome/Edge build artifact.
 
 See [SPECS.md](SPECS.md) for the decision record and [TODO.md](TODO.md) for
-remaining work. Store copy, screenshots, permissions, and privacy notes are in
-[`store/listing.md`](store/listing.md). Release verification and known
-limitations are in [`RELEASE.md`](RELEASE.md).
+remaining work. Store copy, screenshots, and permissions are in
+[`store/listing.md`](store/listing.md); the privacy policy is in
+[`PRIVACY.md`](PRIVACY.md). Release verification and known limitations are in
+[`RELEASE.md`](RELEASE.md).
 
 ## Requirements
 
@@ -41,7 +42,16 @@ The build runs `tsc --noEmit` and then Vite/CRXJS, producing `dist/`.
 
 ## Release artifact
 
-The verified Chrome/Edge package is:
+Build the production extension and package it for upload with:
+
+```sh
+npm run release:zip
+```
+
+This writes `release/tags-in-scryfall-<version>.zip`, using the version from
+`dist/manifest.json`, with `manifest.json` at the archive root.
+
+The current release artifact is:
 
 ```text
 release/tags-in-scryfall-0.1.0.zip

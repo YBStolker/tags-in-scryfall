@@ -19,17 +19,22 @@ panel above the printings section. It shows:
 - **Search** to run the selected tags on Scryfall
 
 You can optionally prefix a default query (for example `f:commander id:naya`)
-to every Copy/Search action. Tag data is cached for 24 hours so repeat visits
-are instant.
+to Copy, Search, or both. The panel starts collapsed and appears only on
+Scryfall card detail pages. Tag data is cached for 24 hours so repeat visits are
+instant.
 
 The extension is unofficial and is not endorsed by Scryfall or Wizards of the
 Coast. Tag data is maintained by the Scryfall Tagger community.
 
 ## Screenshots
 
-- `screenshots/panel-woe1.png` — card page with the panel expanded
-- `screenshots/panel-only.png` — close-up of the panel
-- `screenshots/options.png` — options page
+- `screenshots/panel-woe1.png` — 1280×800 card page with the panel expanded
+- `screenshots/panel-only.png` — close-up of the expanded panel
+- `screenshots/options.png` — options page with separate Copy/Search default-query toggles
+
+## Small promo tile
+
+- `small-promo-tile.png` — 440×280 canvas, 24-bit PNG with no alpha.
 
 ## Permissions
 
@@ -43,6 +48,8 @@ Coast. Tag data is maintained by the Scryfall Tagger community.
 No `tabs`, `cookies`, `webRequest`, analytics, or account access is requested.
 
 ## Privacy
+
+The standalone privacy policy is in [`PRIVACY.md`](../PRIVACY.md).
 
 - No accounts, analytics, telemetry, or remote configuration.
 - Only the card's set/number is sent to Tagger.

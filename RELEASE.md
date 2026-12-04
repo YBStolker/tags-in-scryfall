@@ -6,12 +6,13 @@ performed.
 ## Artifact
 
 - `release/tags-in-scryfall-0.1.0.zip`
+- Rebuild it with `npm run release:zip`.
 - Load it with **Load unpacked** after extracting, or use `dist/` directly after
   `npm run build`.
 
 ## Verification (2026-12-03, Chrome 158)
 
-- `npm run test`: 38 passing tests
+- `npm run test`: 34 passing tests
 - `npm run lint`: clean
 - `npm run build`: clean
 - Fresh Chrome profile: extension loads, panel appears on card pages only
@@ -19,7 +20,7 @@ performed.
 - Slugged, localized, double-faced (`mid/2`), and art-series (`awoe/1`) pages work
 - Non-card `/search`: no panel
 - Full and client-side navigation: one panel, correct current card
-- Cache: reload uses `source=cache`; Refresh forces `source=graphql`
+- Cache: reload uses cached data; Refresh forces a new relay request
 - Offline with cache: stale result shown
 - Offline with no cache: error state shown
 - Copy with default query: `f:commander art:antler`
@@ -53,8 +54,8 @@ No `tabs`, `cookies`, `webRequest`, analytics, or accounts are used.
   partial tag view.
 - There is no per-tag hide/moderation control; all tags are shown.
 - Cache refresh is 24 hours; there is no periodic background refresh.
-- The repository is not initialized as a git repository, so no git tag was
-  created for this release.
+- The `v0.1.0` tag predates the current `main`; a new release tag has not been
+  created for this rebuild.
 - A no-tag card, a 50+ tag list, and a host-specific Tagger block were not
   separately exercised; the offline tests cover the failure path.
 

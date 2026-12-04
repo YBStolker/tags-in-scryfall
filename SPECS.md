@@ -327,6 +327,8 @@ explicitly rejected as v1 fallbacks.
 - ESLint flat config.
 - npm and Node 20+.
 - Build output: `dist/`. Load `dist/`, not the project root.
+- `npm run release:zip` builds `dist/` and writes the upload ZIP to
+  `release/tags-in-scryfall-<version>.zip` with `manifest.json` at its root.
 - Source layout:
   - `src/background/` — relay, cache, message handling
   - `src/content/` — detection, anchors, panel UI/state, visibility helper
